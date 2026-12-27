@@ -120,7 +120,17 @@ these values — replace them only when confirmed.
 | `og:url`         | `<head>` Open Graph block + canonical              | ✅ `namitzz.github.io/haiman-music/` |
 | City             | Footer → `Location` column                         | `Kashmir` / `CITY — TO BE CONFIRMED` |
 | Longer bio       | Reel 03 → `The Story` section                      | `LONGER BIO — TO BE CONFIRMED`    |
-| Hero photo       | Hero `.hero__bg` + `.artist__img` (uses artwork)   | `HERO PHOTO — OPTIONAL`           |
+| Hero photo       | Hero `.hero__bg` (auto-uses `img/covers/jr-shady.jpg` when present) | `HERO PHOTO — OPTIONAL`           |
+| Merch / Store    | `#shop` section — "coming soon" placeholder cards  | `MERCH — COMING SOON`             |
+
+**Latest Release spotlight (`#latest`):** features **JR SHADY** with an embedded
+Spotify **album** player and a cover that auto-uses `img/covers/jr-shady.jpg`
+(designed title-card until the file is added). Dropping that one file also upgrades
+the **hero background** to the album art.
+
+**Merch:** the `#shop` section is an honest "coming soon" placeholder — no products,
+prices, or checkout are faked. Replace the three cards with real items (name, price,
+buy link) once a store exists.
 
 **To replace the booking email:** search `index.html` for
 `PLACEHOLDER: Replace with confirmed booking email` and update the `mailto:` link.
