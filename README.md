@@ -46,6 +46,7 @@ title-card placeholder is rendered instead.
 Add any of these to `img/covers/` to replace the placeholder for that release:
 
 ```
+jr-shady.jpg
 intro-spect.jpg
 baatein.jpg
 j-to-k.jpg
@@ -85,7 +86,7 @@ Because browsers block audio until a user interacts, moving near the edge only
 *reveals* the record — a **click/tap** starts the sound. The audio files are
 optional and are **not** included (they are your music). The feature is never
 broken without them: when a snippet is missing, the record's **"Open ↗"** link
-points to that track on Apple Music (or Spotify), and it upgrades to inline
+points to that track on Spotify, and it upgrades to inline
 playback automatically once you add the file.
 
 ### Expected snippet filenames
@@ -94,7 +95,7 @@ Drop short MP3 previews (10–30s, clips you own the rights to) into
 `audio/snippets/` using the **same slugs as the covers**:
 
 ```
-intro-spect.mp3   baatein.mp3    j-to-k.mp3     takda-reha.mp3
+jr-shady.mp3      intro-spect.mp3   baatein.mp3    j-to-k.mp3     takda-reha.mp3
 therapy.mp3       boo.mp3        homicide.mp3   not-the-last-drop-cry.mp3
 ykwid.mp3         bond.mp3       konsi-beef.mp3 there-will-be-blood.mp3
 warning.mp3
@@ -141,7 +142,8 @@ Only supplied, factual information is used. Nothing is inflated or invented:
 
 - Artist: **FS HAIMAN**, from **Kashmir**, genre **Hip-Hop / Rap**.
 - Languages: **English, Urdu, Koshur**.
-- ~**13 releases** across **2025–2026**; first release **WARNING (2025)**.
+- **14 releases** across **2025–2026**; first release **WARNING (2025)**, latest
+  **JR SHADY** (album with Tabish Wani, Dec 2026).
 - Spotify monthly listeners: **~200** (stated as-is, not inflated).
 - Status: emerging / ground floor / still climbing.
 
@@ -226,7 +228,7 @@ All internal asset paths are relative, so the site works correctly under the
 ## Links
 
 - Spotify: <https://open.spotify.com/artist/7tPPD8p96vh0tED64DVWJD>
-- Apple Music: <https://music.apple.com/us/artist/fs-haiman/1805456783>
+- YouTube: <https://www.youtube.com/@FS-HAIMAN>
 - Instagram: <https://www.instagram.com/fs_haiman>
 
 ---
