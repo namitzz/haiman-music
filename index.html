@@ -293,13 +293,34 @@ a{color:inherit;text-decoration:none}
   position:relative;min-height:100svh;
   display:flex;align-items:flex-end;
   overflow:hidden;isolation:isolate;
+  perspective:1400px;
 }
 .hero__bg{
-  position:absolute;inset:-8% -4%;z-index:-2;
+  position:absolute;inset:-8% -4%;z-index:-2;will-change:transform;
+  transform:translate3d(calc(var(--hx,0) * -18px),calc(var(--hy,0) * -18px),0);
+  transition:transform .35s ease-out;
+}
+.hero__bg::before{
+  content:"";position:absolute;inset:-6%;
   background:url("https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/63/cc/84/63cc8493-f2ca-8b63-3a4b-b93f06fef3b7/artwork.jpg/2000x2000bb.jpg") center/cover no-repeat;
   filter:brightness(.52) contrast(1.08) saturate(.82);
   animation:kenburns 24s ease-in-out infinite alternate;
   will-change:transform;
+}
+/* Aurora light-sweep */
+.hero::before{
+  content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 48% at 22% 30%,rgba(229,55,43,.20),transparent 60%),
+    radial-gradient(34% 44% at 78% 68%,rgba(59,110,143,.18),transparent 62%),
+    radial-gradient(30% 40% at 60% 18%,rgba(240,169,58,.12),transparent 60%);
+  mix-blend-mode:screen;
+  animation:aurora 20s ease-in-out infinite alternate;
+}
+@keyframes aurora{
+  0%{transform:translate3d(-3%,-2%,0) scale(1.05) rotate(-1deg)}
+  50%{transform:translate3d(3%,2%,0) scale(1.14) rotate(1deg)}
+  100%{transform:translate3d(-2%,3%,0) scale(1.06) rotate(0deg)}
 }
 .hero::after{
   content:"";position:absolute;inset:0;z-index:-1;
@@ -309,7 +330,12 @@ a{color:inherit;text-decoration:none}
   0%{transform:scale(1.05) translate(0,0)}
   100%{transform:scale(1.16) translate(-2.2%,-1.4%)}
 }
-.hero__inner{width:100%;padding-bottom:clamp(2.5rem,7vh,6rem);position:relative}
+.hero__inner{width:100%;padding-bottom:clamp(2.5rem,7vh,6rem);position:relative;transition:transform .3s ease-out}
+body.parallax-on .hero__inner{transform-style:preserve-3d;transform:rotateX(calc(var(--hy,0) * 2.2deg)) rotateY(calc(var(--hx,0) * 3deg))}
+body.parallax-on .hero__eyebrow{transform:translateZ(40px)}
+body.parallax-on .hero__title{transform:translateZ(90px)}
+body.parallax-on .hero__meta{transform:translateZ(32px)}
+body.parallax-on .hero__cta{transform:translateZ(58px)}
 .hero__eyebrow{
   font-family:var(--mono);font-size:.72rem;letter-spacing:.4em;
   text-transform:uppercase;color:var(--crimson);
@@ -321,11 +347,12 @@ a{color:inherit;text-decoration:none}
   font-size:clamp(4rem,20vw,17rem);line-height:.82;
   letter-spacing:-.04em;text-transform:uppercase;
   margin-left:-.03em;
+  text-shadow:0 20px 70px rgba(0,0,0,.45);
 }
 .hero__title .line{display:block}
 .hero__title .haiman{
   color:transparent;-webkit-text-stroke:1.5px var(--paper);
-  text-stroke:1.5px var(--paper);
+  text-stroke:1.5px var(--paper);text-shadow:none;
 }
 .hero__meta{
   font-family:var(--mono);font-size:.75rem;letter-spacing:.28em;
@@ -562,6 +589,12 @@ section{position:relative}
 @media (hover:hover) and (pointer:fine){
   .card:hover .card__cursor{opacity:1;transform:translate(-50%,-50%) scale(1)}
 }
+.card__glare{
+  position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;
+  transition:opacity .35s ease;mix-blend-mode:screen;
+  background:radial-gradient(180px circle at var(--gx,50%) var(--gy,50%),rgba(244,239,229,.28),transparent 60%);
+}
+.card:hover .card__glare{opacity:1}
 
 /* ============================================================
    REEL 03 — STORY
@@ -632,6 +665,24 @@ section{position:relative}
   font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--paper-faint);
 }
 .footer__end .reel-end{color:var(--crimson)}
+
+/* ============================================================
+   EQUALIZER (decorative; goes live with real audio on the vinyl)
+   ============================================================ */
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:20px}
+.eq i{display:block;width:3px;height:30%;border-radius:1px;background:var(--crimson);transform-origin:bottom;animation:eqb 1s ease-in-out infinite}
+.eq i:nth-child(3n){background:var(--saffron)}
+.eq i:nth-child(1){animation-delay:-.1s}
+.eq i:nth-child(2){animation-delay:-.8s}
+.eq i:nth-child(3){animation-delay:-.45s}
+.eq i:nth-child(4){animation-delay:-.65s}
+.eq i:nth-child(5){animation-delay:-.2s}
+.eq i:nth-child(6){animation-delay:-.9s}
+.eq i:nth-child(7){animation-delay:-.5s}
+.eq i:nth-child(8){animation-delay:-.33s}
+@keyframes eqb{0%,100%{height:22%}50%{height:92%}}
+.eq.live i{animation:none}           /* heights driven by JS from real frequency data */
+#vinylEq{height:16px}
 
 /* ============================================================
    REVEAL ANIMATIONS
@@ -722,7 +773,11 @@ body.vinyl-near .vinyl.show .vinyl__info,
    ============================================================ */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-  .hero__bg{animation:none;transform:scale(1.05)}
+  .hero__bg{animation:none;transform:none}
+  .hero__bg::before{animation:none;transform:scale(1.05)}
+  .hero::before{animation:none}
+  .hero__inner,.hero__eyebrow,.hero__title,.hero__meta,.hero__cta{transform:none!important}
+  .eq i{animation:none!important;height:55%}
   .blood__bg{transform:scale(1.05)}
   .marquee__track{animation:none}
   .fx-grain{animation:none}
@@ -753,6 +808,7 @@ body.vinyl-near .vinyl.show .vinyl__info,
   <div class="vinyl__info">
     <p class="vinyl__kicker" aria-hidden="true">Now Spinning</p>
     <p class="vinyl__now" id="vinylNow">Shuffle</p>
+    <span class="eq" id="vinylEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <a class="vinyl__open" id="vinylOpen" href="https://open.spotify.com/artist/7tPPD8p96vh0tED64DVWJD" target="_blank" rel="noopener noreferrer">Open ↗</a>
   </div>
 </aside>
@@ -875,6 +931,7 @@ body.vinyl-near .vinyl.show .vinyl__info,
       <span class="frame__no" aria-hidden="true">002</span>
       <div class="frame__head">
         <h3>Now Playing</h3>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         <span class="meta">Spotify / Artist Radio</span>
       </div>
       <div class="frame__embed" id="spotifyWrap">
@@ -1089,6 +1146,9 @@ function makeCard(r){
   a.appendChild(art);
   a.appendChild(line);
   a.appendChild(info);
+  var glare = document.createElement('div');
+  glare.className = 'card__glare';
+  a.appendChild(glare);
 
   // cursor label follow
   if(FINE){
@@ -1134,6 +1194,7 @@ function attachTilt(){
   var cards = document.querySelectorAll('.card');
   cards.forEach(function(card){
     var raf = null;
+    var glare = card.querySelector('.card__glare');
     card.addEventListener('pointermove', function(e){
       if(raf) return;
       raf = requestAnimationFrame(function(){
@@ -1141,7 +1202,11 @@ function attachTilt(){
         var r = card.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - .5;
         var py = (e.clientY - r.top) / r.height - .5;
-        card.style.transform = 'perspective(800px) rotateY(' + (px*5).toFixed(2) + 'deg) rotateX(' + (-py*5).toFixed(2) + 'deg) translateZ(0)';
+        card.style.transform = 'perspective(760px) rotateY(' + (px*8).toFixed(2) + 'deg) rotateX(' + (-py*8).toFixed(2) + 'deg) scale(1.03)';
+        if(glare){
+          glare.style.setProperty('--gx', ((px+.5)*100).toFixed(1) + '%');
+          glare.style.setProperty('--gy', ((py+.5)*100).toFixed(1) + '%');
+        }
       });
     });
     card.addEventListener('pointerleave', function(){
@@ -1293,6 +1358,29 @@ function attachTilt(){
 })();
 
 /* ============================================================
+   HERO 3D PARALLAX (fine pointer, non-reduced) — throttled
+   ============================================================ */
+(function heroParallax(){
+  if(!FINE || REDUCED) return;
+  var hero = document.getElementById('hero');
+  if(!hero) return;
+  document.body.classList.add('parallax-on');
+  var pending = false, nx = 0, ny = 0;
+  window.addEventListener('pointermove', function(e){
+    nx = (e.clientX / window.innerWidth) - .5;    // -0.5..0.5
+    ny = (e.clientY / window.innerHeight) - .5;
+    if(!pending){
+      pending = true;
+      requestAnimationFrame(function(){
+        pending = false;
+        hero.style.setProperty('--hx', (nx*2).toFixed(3));
+        hero.style.setProperty('--hy', (ny*2).toFixed(3));
+      });
+    }
+  }, {passive:true});
+})();
+
+/* ============================================================
    PARALLAX — TWBB panel (rAF, non-reduced)
    ============================================================ */
 (function parallax(){
@@ -1347,7 +1435,44 @@ function spotifyFail(){
   var current = null;
   var audio = new Audio();
   audio.preload = 'none';
+  audio.crossOrigin = 'anonymous';
   var stopT = null;
+
+  // --- Web Audio analyser → drives the vinyl equalizer with real frequencies ---
+  var actx = null, analyser = null, freqData = null, eqBars = null, eqRaf = null, graphBuilt = false;
+  var vinylEq = document.getElementById('vinylEq');
+  function buildGraph(){
+    if(graphBuilt) return;
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      actx = new AC();
+      var src = actx.createMediaElementSource(audio);
+      analyser = actx.createAnalyser();
+      analyser.fftSize = 64;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      src.connect(analyser); analyser.connect(actx.destination);
+      eqBars = vinylEq ? vinylEq.querySelectorAll('i') : [];
+      graphBuilt = true;
+    }catch(e){ graphBuilt = false; }
+  }
+  function eqStart(){
+    if(!analyser || !vinylEq) return;
+    vinylEq.classList.add('live');
+    cancelAnimationFrame(eqRaf);
+    (function loop(){
+      analyser.getByteFrequencyData(freqData);
+      for(var i=0;i<eqBars.length;i++){
+        var v = freqData[i*2 + 2] / 255;        // sample spread-out bins
+        eqBars[i].style.height = (16 + v*82).toFixed(0) + '%';
+      }
+      eqRaf = requestAnimationFrame(loop);
+    })();
+  }
+  function eqStop(){
+    cancelAnimationFrame(eqRaf);
+    if(vinylEq){ vinylEq.classList.remove('live'); var b=vinylEq.querySelectorAll('i'); for(var i=0;i<b.length;i++) b[i].style.height=''; }
+  }
 
   function pick(){
     current = pool[(Math.random()*pool.length)|0];
@@ -1359,12 +1484,15 @@ function spotifyFail(){
   function stop(){
     clearTimeout(stopT);
     audio.pause();
+    eqStop();
     el.classList.remove('playing');
     btn.setAttribute('aria-pressed','false');
   }
 
   function play(){
     if(!current) pick();
+    buildGraph();
+    if(actx && actx.state === 'suspended') actx.resume();
     audio.src = 'audio/snippets/' + current.slug + '.mp3';
     audio.currentTime = 0;
     var p = audio.play();
@@ -1372,6 +1500,7 @@ function spotifyFail(){
       p.then(function(){
         el.classList.add('playing');
         btn.setAttribute('aria-pressed','true');
+        if(!REDUCED) eqStart();
         clearTimeout(stopT);
         stopT = setTimeout(stop, SNIP_SECONDS*1000);
       }).catch(function(){

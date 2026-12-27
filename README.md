@@ -101,7 +101,10 @@ warning.mp3
 ```
 
 Playback is capped to a short preview in code (`SNIP_SECONDS` in `index.html`),
-so even a full-length file only plays a snippet.
+so even a full-length file only plays a snippet. When a snippet actually plays, a
+**live equalizer** (Web Audio frequency analyser) animates on the vinyl; a
+decorative equalizer also pulses in the "Now Playing" frame. Both are disabled
+under `prefers-reduced-motion`.
 
 ## Replacing placeholders
 
